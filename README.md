@@ -36,7 +36,7 @@ Extract clauses:
 
 ```powershell
 curl -X POST "http://127.0.0.1:8000/api/extract" ^
-  -F "file=@sample-contract.pdf"
+  -F "file=@sample-contract.txt"
 ```
 
 Get one extraction:
@@ -132,10 +132,10 @@ The tests cover schema validation, endpoint happy/error paths, pagination valida
 Start the server, then run:
 
 ```powershell
-python demo/run_demo.py path\to\contract.pdf
+python demo/run_demo.py sample-contract.txt
 ```
 
-The script uploads a file, prints the created extraction metadata, fetches it back, prints all retrieved clauses, and lists stored extractions.
+The script uploads the included sample contract, prints the created extraction metadata, fetches it back, prints all retrieved clauses, and lists stored extractions. You can replace `sample-contract.txt` with the path to any local PDF, DocX, or TXT contract.
 
 ## Assumptions
 
