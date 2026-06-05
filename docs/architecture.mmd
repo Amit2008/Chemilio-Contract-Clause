@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant Client
+  participant API as FastAPI
+  participant Parser as Document Parser
+  participant LLM as OpenAI Responses API
+  participant DB as SQLite
+
+  Client->>API: POST /api/extract multipart file
+  API->>Parser: extract text + page metadata
+  Parser-->>API: normalized document text
+  API->>API: chunk by pages/sections with overlap
+  API->>LLM: extract clauses using JSON schema
+  LLM-->>API: structured clauses + metadata
+  API->>API: validate with Pydantic
+  API->>DB: save extraction + clauses
+  API-->>Client: extraction JSON
+  Client->>API: GET /api/extractions/{document_id}
+  API->>DB: fetch extraction
+  API-->>Client: stored JSON
